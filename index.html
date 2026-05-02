@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working Better Together — Team Development Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand:    #F5F0E8;
+      --sand2:   #EDE6D8;
+      --sand3:   #E0D7C6;
+      --clay:    #C4956A;
+      --clay-d:  #9E7148;
+      --clay-l:  #F0E0CC;
+      --moss:    #5A7A5C;
+      --moss-l:  #E4EDE4;
+      --slate:   #3D4A52;
+      --slate2:  #5A6870;
+      --ink:     #232820;
+      --ink2:    #4A5248;
+      --ink3:    #7A8478;
+      --border:  rgba(60,55,45,0.12);
+      --border2: rgba(60,55,45,0.22);
+      --radius:  10px;
+      --radius-lg: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--sand); color: var(--ink); min-height: 100vh; }
+
+    /* HERO */
+    .hero {
+      background: var(--slate);
+      padding: 3.5rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(196,149,106,0.12); pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -80px; left: -40px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: rgba(90,122,92,0.1); pointer-events: none;
+    }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); font-weight: 500; margin-bottom: 1rem; }
+    .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(26px,5vw,40px); font-weight: 400; color: #F0EBE2; line-height: 1.2; margin-bottom: 1rem; font-style: italic; }
+    .hero p { font-size: 15px; color: rgba(240,235,226,0.72); line-height: 1.75; max-width: 580px; margin: 0 auto; }
+
+    /* MAIN */
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    /* PHASE NAV */
+    .phase-nav { display: flex; gap: 0; margin-bottom: 2rem; border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; background: var(--sand2); }
+    .phase-tab { flex: 1; padding: 10px 5px; text-align: center; font-size: 11px; font-weight: 500; color: var(--ink3); cursor: pointer; transition: all 0.2s; border-right: 1px solid var(--border); line-height: 1.3; user-select: none; }
+    .phase-tab:last-child { border-right: none; }
+    .phase-tab:hover { background: var(--sand3); color: var(--ink2); }
+    .phase-tab.active { background: var(--slate); color: #F0EBE2; }
+    .phase-tab.done { background: var(--moss-l); color: var(--moss); }
+    .phase-tab .tab-num { display: block; font-size: 10px; opacity: 0.6; margin-bottom: 2px; }
+
+    /* PROGRESS */
+    .progress-wrap { height: 3px; background: var(--sand3); border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--clay), var(--moss)); border-radius: 2px; transition: width 0.4s ease; }
+
+    /* PANELS */
+    .phase-panel { display: none; }
+    .phase-panel.visible { display: block; }
+
+    /* CARDS */
+    .card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.25rem; }
+    .card-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; margin-bottom: 0.5rem; }
+    .eyebrow-clay  { color: var(--clay); }
+    .eyebrow-moss  { color: var(--moss); }
+    .eyebrow-slate { color: var(--slate2); }
+    .card h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.3; }
+    .card-intro { font-size: 15px; line-height: 1.78; color: var(--ink2); margin-bottom: 1.25rem; }
+    .card-intro strong { color: var(--ink); font-weight: 500; }
+    .card-intro em { font-style: italic; color: var(--ink3); }
+    .framework-note { font-size: 12px; color: var(--ink3); border-left: 2px solid var(--sand3); padding-left: 12px; margin-bottom: 1.25rem; line-height: 1.65; font-style: italic; }
+
+    /* INSIGHT */
+    .insight { background: var(--sand2); border-radius: var(--radius); padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; border-left: 3px solid var(--clay); }
+    .insight.moss-border  { border-left-color: var(--moss); }
+    .insight.slate-border { border-left-color: var(--slate); }
+    .insight h4 { font-size: 13px; font-weight: 500; margin-bottom: 0.35rem; color: var(--ink); }
+    .insight p  { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+    /* FORM */
+    .q-block { margin-bottom: 1.35rem; }
+    .q-block label { display: block; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 5px; line-height: 1.5; }
+    .q-sub { font-size: 13px; color: var(--ink3); margin-bottom: 6px; line-height: 1.55; }
+    textarea { width: 100%; min-height: 85px; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.65; padding: 11px 13px; border: 1px solid var(--border2); border-radius: var(--radius); background: var(--sand); color: var(--ink); resize: vertical; transition: border-color 0.15s, background 0.15s; }
+    textarea:focus { outline: none; border-color: var(--clay); background: white; }
+    textarea::placeholder { color: var(--ink3); }
+    textarea.short { min-height: 62px; }
+    .text-input { width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; padding: 10px 13px; border: 1px solid var(--border2); border-radius: var(--radius); background: var(--sand); color: var(--ink); transition: border-color 0.15s; }
+    .text-input:focus { outline: none; border-color: var(--clay); background: white; }
+    .text-input::placeholder { color: var(--ink3); }
+
+    /* TEAM MEMBERS */
+    .member-grid { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
+    .member-card { border: 1px solid var(--border2); border-radius: var(--radius); padding: 1rem 1.1rem; background: var(--sand); position: relative; }
+    .member-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+    .member-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--clay-l); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: var(--clay-d); flex-shrink: 0; }
+    .member-name-input { flex: 1; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; padding: 6px 10px; border: 1px solid var(--border2); border-radius: 6px; background: white; color: var(--ink); }
+    .member-name-input:focus { outline: none; border-color: var(--clay); }
+    .member-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    @media(max-width:520px){ .member-fields { grid-template-columns: 1fr; } }
+    .field-label { font-size: 11px; font-weight: 500; color: var(--ink3); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .remove-btn { position: absolute; top: 10px; right: 10px; background: none; border: none; color: var(--ink3); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 4px; border-radius: 4px; transition: color 0.15s; }
+    .remove-btn:hover { color: #c0392b; }
+    .add-member-btn { width: 100%; padding: 10px; border: 1px dashed var(--border2); border-radius: var(--radius); background: none; color: var(--ink3); font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; transition: all 0.15s; margin-top: 0.5rem; }
+    .add-member-btn:hover { border-color: var(--clay); color: var(--clay); background: var(--clay-l); }
+
+    /* STYLE DIMENSIONS */
+    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+    @media(max-width:520px){ .style-grid { grid-template-columns: 1fr; } }
+    .style-card { border: 1px solid var(--border2); border-radius: var(--radius); padding: 1rem; background: var(--sand); }
+    .style-card h5 { font-size: 13px; font-weight: 500; margin-bottom: 0.35rem; color: var(--ink); }
+    .style-card p { font-size: 12px; color: var(--ink3); line-height: 1.5; margin-bottom: 0.5rem; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink3); margin-bottom: 3px; }
+    input[type=range] { width: 100%; accent-color: var(--clay); }
+
+    /* CHECKLIST */
+    .check-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+    .check-item input[type=checkbox] { margin-top: 3px; flex-shrink: 0; accent-color: var(--moss); width: 15px; height: 15px; }
+    .check-item span { font-size: 14px; line-height: 1.5; color: var(--ink2); }
+    .check-item.checked span { color: var(--ink3); text-decoration: line-through; }
+
+    /* BUTTONS */
+    .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.75rem; gap: 10px; }
+    .btn { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; padding: 10px 22px; border-radius: var(--radius); border: 1px solid var(--border2); background: white; color: var(--ink); cursor: pointer; transition: all 0.15s; }
+    .btn:hover { background: var(--sand2); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--slate); border-color: var(--slate); color: #F0EBE2; }
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-clay { background: var(--clay); border-color: var(--clay); color: white; }
+    .btn-clay:hover { background: var(--clay-d); border-color: var(--clay-d); }
+
+    /* AI PANEL */
+    .ai-panel { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 1.25rem; }
+    .ai-header { background: var(--slate); padding: 0.75rem 1.25rem; display: flex; align-items: center; gap: 10px; }
+    .ai-dot-ring { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--clay); flex-shrink: 0; }
+    .ai-header span { font-size: 13px; font-weight: 500; color: #F0EBE2; }
+    .ai-body { padding: 1.25rem; background: white; }
+    .ai-text { font-size: 14px; line-height: 1.8; color: var(--ink); white-space: pre-wrap; }
+    @keyframes blink { 0%,80%,100%{opacity:.2} 40%{opacity:1} }
+    .ai-loading { display: flex; align-items: center; gap: 6px; color: var(--ink3); font-size: 13px; }
+    .ai-loading .dot { display: inline-block; animation: blink 1.2s infinite; }
+    .ai-loading .dot:nth-child(2) { animation-delay: .2s; }
+    .ai-loading .dot:nth-child(3) { animation-delay: .4s; }
+
+    /* SUMMARY */
+    .sum-section { margin-top: 1.5rem; }
+    .sum-section h3 { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 400; color: var(--ink); margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+    .sum-entry { background: var(--sand2); border-radius: var(--radius); padding: 0.75rem 1rem; margin-bottom: 0.5rem; font-size: 13px; line-height: 1.65; color: var(--ink2); white-space: pre-wrap; }
+    .sum-entry em { color: var(--ink3); font-style: italic; }
+
+    /* MISC */
+    .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+    .section-h { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media(max-width:520px){ .two-col { grid-template-columns: 1fr; } }
+    .mini-card { border: 1px solid var(--border2); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .mini-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 0.4rem; color: var(--ink); }
+    .choice-grid { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 6px; }
+    .choice-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border2); background: var(--sand); color: var(--ink2); cursor: pointer; transition: all 0.15s; }
+    .choice-btn:hover { border-color: var(--clay); color: var(--clay); }
+    .choice-btn.selected { background: var(--clay); border-color: var(--clay); color: white; }
+
+    /* DARK MODE */
+    @media (prefers-color-scheme: dark) {
+      :root { --sand:#1E1C19; --sand2:#252320; --sand3:#2C2A26; --ink:#E8E3DB; --ink2:#B0AA9F; --ink3:#706A60; --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14); --clay-l:#3A2A1A; --moss-l:#1A2E1B; }
+      .card { background: var(--sand2); }
+      textarea, .text-input, .member-name-input { background: var(--sand3); }
+      textarea:focus, .text-input:focus, .member-name-input:focus { background: var(--sand2); }
+      .hero { background: #161412; }
+      .phase-nav { background: var(--sand2); }
+      .ai-body { background: var(--sand2); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Team Development Guide</div>
+  <h1>Working better together</h1>
+  <p>A structured process for teams who want to understand each other more deeply, strengthen how they collaborate, and build the shared clarity that makes great work possible.</p>
+</div>
+
+<div class="main-wrap">
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressBar" style="width:20%"></div>
+  </div>
+
+  <div class="phase-nav">
+    <div class="phase-tab active" onclick="goTo(0)" id="tab-0"><span class="tab-num">01</span>Our foundations</div>
+    <div class="phase-tab" onclick="goTo(1)" id="tab-1"><span class="tab-num">02</span>How we're wired</div>
+    <div class="phase-tab" onclick="goTo(2)" id="tab-2"><span class="tab-num">03</span>How we connect</div>
+    <div class="phase-tab" onclick="goTo(3)" id="tab-3"><span class="tab-num">04</span>How we work</div>
+    <div class="phase-tab" onclick="goTo(4)" id="tab-4"><span class="tab-num">05</span>Our commitments</div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PHASE 0 — OUR FOUNDATIONS
+  ══════════════════════════════════════════ -->
+  <div class="phase-panel visible" id="phase-0">
+
+    <div class="card">
+      <div class="card-eyebrow eyebrow-clay">Phase 1 — Our foundations</div>
+      <h2>Starting with what's true</h2>
+      <p class="card-intro">
+        Every team has a story — a history of how it came together, what it has built, and how it has evolved over time. That story contains the team's real strengths, its accumulated wisdom, and the places where it still has room to grow. Before looking forward, it helps to ground this process in an honest, appreciative read of where things actually stand.
+      </p>
+      <p class="card-intro">
+        This isn't about taking inventory of difficulties. It's about <strong>understanding the team as it really is</strong> — what it does well, where energy and tension live, and what it is capable of becoming. The most useful thing a team can do before trying to improve is to see itself clearly.
+      </p>
+      <p class="framework-note">Drawing on appreciative inquiry (Cooperrider and Whitney): the most generative starting point for team development is an honest account of what is already working — because existing strength, not deficit, is the most reliable foundation for growth.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-h">Who is in this team?</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Add each person who is part of this process. This helps the tool feel personal and allows each person's contribution to be recognised throughout.</p>
+      <div class="member-grid" id="memberGrid"></div>
+      <button class="add-member-btn" onclick="addMember()">+ Add a team member</button>
+    </div>
+
+    <div class="card">
+      <div class="section-h">Where we are starting from</div>
+      <p class="card-intro">These questions work well answered individually first and then brought into a shared conversation — or explored together from the start. They are an invitation to be both honest and generous about the team's current reality.</p>
+
+      <div class="q-block">
+        <label>What does this team do genuinely well — what are its real strengths?</label>
+        <p class="q-sub">Think about capability, culture, relationships, the work itself.</p>
+        <textarea id="found_strengths" placeholder="What this team is known for, what it does better than most..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What has this team been navigating lately — what has been asking something of it?</label>
+        <p class="q-sub">Change, growth, new people, new demands, shifting priorities — the things that have required adaptation.</p>
+        <textarea id="found_navigating" placeholder="What the team has been managing, adjusting to, or working through..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Where does this team have the most room to grow — what would make it noticeably stronger?</label>
+        <p class="q-sub">Not a list of complaints — a genuine read of where there is opportunity.</p>
+        <textarea id="found_grow" placeholder="Where growth would make the biggest difference..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What does the team most need more of right now — and what might it need less of?</label>
+        <p class="q-sub">Think about energy, attention, clarity, connection, space to think, structure.</p>
+        <textarea id="found_needs" placeholder="What would help the team function at its best..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">A shared picture of where we're headed</div>
+      <p class="q-sub" style="margin-bottom:0.85rem;">Use the space below to draft a short, forward-looking statement that the whole team could read together and say: <em>"Yes — that is what we're aiming for."</em> It should be honest about the present and specific about the future.</p>
+      <textarea id="found_vision" style="min-height:110px;" placeholder="e.g. &quot;We are a team with real strengths and a clear purpose. We want to work together in a way that makes the most of what each person brings — with better clarity about how we operate, stronger trust in each other, and a shared understanding of why we do things the way we do. This process is how we start building that...&quot;"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <span></span>
+      <button class="btn btn-primary" onclick="goTo(1)">Continue →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PHASE 1 — HOW WE'RE WIRED
+  ══════════════════════════════════════════ -->
+  <div class="phase-panel" id="phase-1">
+
+    <div class="card">
+      <div class="card-eyebrow eyebrow-clay">Phase 2 — How we're wired</div>
+      <h2>Understanding how each of us works best</h2>
+      <p class="card-intro">
+        A great deal of what gets read as conflict in teams is actually difference — people with genuinely distinct working styles, communication preferences, and ways of processing the world, operating without enough shared language to bridge those differences. When we understand how someone is wired, we can stop misreading them and start working with them.
+      </p>
+      <p class="card-intro">
+        This phase invites each person to reflect on how they are naturally wired — and to share enough of that with the team that the differences become a resource rather than a source of confusion.
+      </p>
+      <p class="framework-note">Drawing on the research underpinning operating style frameworks: there are predictable dimensions along which people genuinely differ — pace, task vs. relationship orientation, comfort with structure, and how they engage with detail or the big picture. None is superior. A team that contains real diversity across these dimensions, and knows how to use it, is more capable than one that doesn't.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-h">The dimensions that shape how we work</div>
+      <p class="card-intro" style="margin-bottom:1rem;">These four dimensions are ones your team may have explored through a profiling tool — or may be meeting for the first time here. Either way, placing yourself along each one is a useful starting point for understanding yourself and being understood by others. Each person should complete this independently.</p>
+
+      <div class="style-grid">
+        <div class="style-card">
+          <h5>Energy and pace</h5>
+          <p>Some people think out loud and move fast; others process internally and want to consider before they respond. Neither is more effective — they just look very different to the people around them.</p>
+          <div class="slider-labels"><span>Think out loud</span><span>Think first</span></div>
+          <input type="range" min="1" max="10" value="5" id="dim_energy">
+        </div>
+        <div class="style-card">
+          <h5>Task vs. relationship focus</h5>
+          <p>Some lead with getting things done; others lead with attending to how people are feeling along the way. Both are essential — and each can feel invisible or undervalued to the other.</p>
+          <div class="slider-labels"><span>Task-first</span><span>Relationship-first</span></div>
+          <input type="range" min="1" max="10" value="5" id="dim_task">
+        </div>
+        <div class="style-card">
+          <h5>Structure and certainty</h5>
+          <p>Some thrive with clear processes and defined expectations; others feel constrained by structure and work better when they can adapt as they go. Tension here is very common and very rarely named.</p>
+          <div class="slider-labels"><span>Needs structure</span><span>Prefers flexibility</span></div>
+          <input type="range" min="1" max="10" value="5" id="dim_structure">
+        </div>
+        <div class="style-card">
+          <h5>Detail vs. big picture</h5>
+          <p>Some are drawn to accuracy, specifics, and quality of execution; others are energised by vision, possibility, and direction. A team needs both — and they often struggle to hear each other.</p>
+          <div class="slider-labels"><span>Detail-focused</span><span>Big-picture</span></div>
+          <input type="range" min="1" max="10" value="5" id="dim_detail">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">Getting to know how each person works</div>
+      <p class="q-sub" style="margin-bottom:1rem;">These questions are best completed individually and then shared with the team. Honest answers here are the beginning of being genuinely known by each other — which is one of the most powerful things a team can have.</p>
+
+      <div class="q-block">
+        <label>What does a good day at work feel like for you — what conditions help you do your best work?</label>
+        <textarea id="style_goodday" placeholder="The environment, pace, type of work, interactions that bring out the best in you..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What tends to make a day harder — what kinds of situations drain or frustrate you?</label>
+        <textarea id="style_hardday" placeholder="What depletes you, or puts you off your best..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>When you are under pressure or stretched, how do you tend to react — and what might the team notice?</label>
+        <p class="q-sub">This is an invitation to self-awareness, not self-criticism. We all have a stress pattern — naming yours helps others work with you, not against you.</p>
+        <textarea id="style_pressure" placeholder="What your pattern under pressure looks like from the outside..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What is the one thing you most wish your teammates understood about how you work?</label>
+        <textarea id="style_wish" placeholder="What you'd love people to know or remember about you..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What is the most valuable thing you bring to this team that might not always be visible?</label>
+        <textarea id="style_brings" placeholder="The contribution you make that might go unnoticed or unacknowledged..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">Get a reflection on your working style</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Complete the dimensions and questions above, then ask for a reflection on what your profile might mean for how you show up in a team — your natural strengths, what situations might stretch you, and how your style might land with people wired differently.</p>
+      <button class="btn btn-clay" id="ai-style-btn" onclick="getStyleReflection()">Reflect on my working style ↗</button>
+    </div>
+
+    <div class="ai-panel" id="ai-style-panel" style="display:none;">
+      <div class="ai-header"><div class="ai-dot-ring"></div><span>Reflection on your working style</span></div>
+      <div class="ai-body"><div class="ai-text" id="ai-style-text"></div></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo(0)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(2)">Continue →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PHASE 2 — HOW WE CONNECT
+  ══════════════════════════════════════════ -->
+  <div class="phase-panel" id="phase-2">
+
+    <div class="card">
+      <div class="card-eyebrow eyebrow-moss">Phase 3 — How we connect</div>
+      <h2>Building the trust that makes everything else possible</h2>
+      <p class="card-intro">
+        High-performing teams are not teams where everything always goes smoothly. They are teams where people trust each other enough to be honest, to ask for help, to name problems early, and to recover quickly when things go wrong. That kind of trust doesn't emerge automatically — it is built deliberately, through consistent small behaviours over time.
+      </p>
+      <p class="card-intro">
+        This phase looks at the trust and connection within this team — what is already strong, where there is room to deepen it, and what each person needs in order to feel genuinely safe contributing their best.
+      </p>
+      <p class="framework-note">Drawing on Lencioni's five dysfunctions model (vulnerability-based trust as the foundation of team effectiveness), Edmondson's psychological safety research, and Brown's BRAVING trust framework: trust is not a state that a team either has or doesn't have — it is an ongoing practice, renewed through small acts of consistency, honesty, and generosity.</p>
+    </div>
+
+    <div class="card">
+      <div class="insight moss-border">
+        <h4>Seven dimensions of trust in teams</h4>
+        <p>Brown's BRAVING framework identifies seven components that, when all are present, create genuine psychological safety: <strong>Boundaries</strong> — we are clear about what we will and won't do; <strong>Reliability</strong> — we do what we say; <strong>Accountability</strong> — we own our mistakes without defensiveness; <strong>Vault</strong> — we don't share what isn't ours to share; <strong>Integrity</strong> — we choose what is right over what is comfortable; <strong>Non-judgment</strong> — we can ask for help without shame; <strong>Generosity</strong> — we default to the most charitable interpretation of each other's actions.</p>
+      </div>
+
+      <div class="section-h">Where is trust strong — and where could it be deeper?</div>
+      <p class="q-sub" style="margin-bottom:1rem;">For each dimension, reflect as a team: where are we already solid, and where is there room to strengthen?</p>
+
+      <div class="q-block">
+        <label>Boundaries — Are we clear with each other about what we need, what we can commit to, and where our limits are?</label>
+        <textarea class="short" id="trust_boundaries" placeholder="Where this feels clear and comfortable — and where it is less so..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Reliability — Do we follow through? Can people count on us to do what we say, when we say it?</label>
+        <textarea class="short" id="trust_reliability" placeholder="Where we are consistent — and where people might sometimes wonder..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Accountability — Can we name a mistake or a misstep — our own or someone else's — without it becoming an attack or a deflection?</label>
+        <textarea class="short" id="trust_account" placeholder="What accountability looks and feels like in this team..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Non-judgment — Can people ask for help, admit uncertainty, or raise a concern without worrying about how it will land?</label>
+        <textarea class="short" id="trust_nonjudge" placeholder="How safe it feels to be uncertain or vulnerable here..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Generosity — When something is ambiguous, does the team tend to assume good intent — or does interpretation sometimes drift toward the negative?</label>
+        <textarea class="short" id="trust_generous" placeholder="What the team's default is when something feels off..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">What each person needs to feel genuinely at their best here</div>
+      <p class="q-sub" style="margin-bottom:0.85rem;">Psychological safety is not a team property — it is the cumulative experience of each individual person. These questions are for individual reflection, to be shared with the team at whatever level of openness feels right.</p>
+
+      <div class="q-block">
+        <label>What makes it easier for you to speak honestly in this team — to say what you actually think?</label>
+        <textarea id="safety_honest" placeholder="The conditions or signals that make it easier to contribute openly..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Is there something — a pattern, a habit in the team, or something about how things currently work — that makes it harder for you to contribute at your best?</label>
+        <p class="q-sub">Share only what feels useful to name. This is about improving the conditions, not assigning fault.</p>
+        <textarea id="safety_barrier" placeholder="Something worth raising, gently and constructively..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>What would you most value more of from your teammates — something that would strengthen how you work together?</label>
+        <textarea id="safety_need" placeholder="What would genuinely make a difference for you..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">Get a reflection on your trust and connection responses</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Complete the reflections above and ask for some thoughts on where there are particular opportunities to deepen connection and trust — both for you individually and as a team.</p>
+      <button class="btn btn-clay" id="ai-trust-btn" onclick="getTrustReflection()">Reflect on trust and connection ↗</button>
+    </div>
+
+    <div class="ai-panel" id="ai-trust-panel" style="display:none;">
+      <div class="ai-header"><div class="ai-dot-ring"></div><span>Reflection on trust and connection</span></div>
+      <div class="ai-body"><div class="ai-text" id="ai-trust-text"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">Connection practices — choose two or three to build into how you work</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Small, consistent habits change team culture more reliably than big one-off conversations. Select the practices that feel most relevant to where this team is right now.</p>
+      <label class="check-item" id="prac_1"><input type="checkbox" onchange="toggleCheck('prac_1')"> <span><strong>Beginning meetings with a brief check-in</strong> — a moment where each person says how they're arriving, before the agenda begins</span></label>
+      <label class="check-item" id="prac_2"><input type="checkbox" onchange="toggleCheck('prac_2')"> <span><strong>Specific, regular appreciation</strong> — making a habit of naming what you noticed or valued in a colleague's work, concretely and often</span></label>
+      <label class="check-item" id="prac_3"><input type="checkbox" onchange="toggleCheck('prac_3')"> <span><strong>Asking before assuming</strong> — when something feels off, getting curious about another person's experience rather than filling in the story yourself</span></label>
+      <label class="check-item" id="prac_4"><input type="checkbox" onchange="toggleCheck('prac_4')"> <span><strong>Regular informal connection</strong> — brief, low-stakes contact between team members outside of formal meetings</span></label>
+      <label class="check-item" id="prac_5"><input type="checkbox" onchange="toggleCheck('prac_5')"> <span><strong>Naming impact quickly</strong> — when you've contributed to a difficult moment, acknowledging it soon rather than leaving it unaddressed</span></label>
+      <label class="check-item" id="prac_6"><input type="checkbox" onchange="toggleCheck('prac_6')"> <span><strong>Sharing uncertainty openly</strong> — one person regularly modelling "I'm not sure" or "I got that wrong" to make it safer for others to do the same</span></label>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(3)">Continue →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PHASE 3 — HOW WE WORK
+  ══════════════════════════════════════════ -->
+  <div class="phase-panel" id="phase-3">
+
+    <div class="card">
+      <div class="card-eyebrow eyebrow-slate">Phase 4 — How we work</div>
+      <h2>Clarity about the work — and why it's done the way it is</h2>
+      <p class="card-intro">
+        When teams run into friction around workflows and responsibilities, the surface issue is usually about <em>what</em> someone did or didn't do. But underneath, the real issue is often that people don't share the same understanding of <em>why</em> things work the way they do — the strategy, the reasoning, the history behind how decisions were made.
+      </p>
+      <p class="card-intro">
+        Someone who doesn't understand <em>why</em> a process exists will adapt it, shortcut it, or resist it — not out of obstruction, but out of genuine ignorance of the logic it serves. And when that happens, the person who does understand the logic reads it as carelessness or disrespect. <strong>Assumed understanding is one of the most common and least discussed sources of team tension.</strong>
+      </p>
+      <p class="card-intro">
+        This phase is about making the invisible visible — the strategy behind the work, the reasoning behind the processes, and the way responsibilities connect — so that the whole team is working from the same map.
+      </p>
+      <p class="framework-note">Drawing on Hackman's conditions for team effectiveness (shared direction, enabling structure, clear norms), Senge's work on mental models in organisations, and Edmondson's teaming research: teams that surface the implicit logic behind how they work — and make that logic a shared resource — navigate change and ambiguity far more effectively than those operating on individual assumptions.</p>
+    </div>
+
+    <!-- STRATEGY AND PURPOSE -->
+    <div class="card">
+      <div class="insight slate-border">
+        <h4>Why strategy belongs in a team conversation</h4>
+        <p>It is easy to assume that everyone on a team shares the same understanding of what the team is for, how success is defined, and why certain things are prioritised. In practice, team members often hold meaningfully different pictures of this — and those differences drive very different decisions at a workflow level. Making the strategy explicit is not bureaucratic; it is the foundation of coherent collaboration.</p>
+      </div>
+
+      <div class="section-h">The strategic picture</div>
+
+      <div class="q-block">
+        <label>What is this team ultimately here to achieve — what does success look like, at its best?</label>
+        <p class="q-sub">Not the job description — the real purpose. What would be lost if this team didn't exist?</p>
+        <textarea id="strat_purpose" placeholder="The deeper purpose, the outcomes that matter most..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Who depends on this team's work — and what do they most need from it?</label>
+        <p class="q-sub">Think about internal and external stakeholders: who is affected by what this team does, and what does good look like to them?</p>
+        <textarea id="strat_stakeholders" placeholder="The people and groups whose experience of this team matters..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What does the team prioritise — and why? What gets attention first, and what gets set aside, and what is the reasoning behind that?</label>
+        <p class="q-sub">Explicit prioritisation, honestly described. If there are things the team does that newer members might not understand the logic of — name them here.</p>
+        <textarea id="strat_priorities" placeholder="What comes first, what gets deprioritised, and the strategic reasoning behind it..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What are the non-negotiables — the things this team must always do, regardless of pressure or circumstance?</label>
+        <p class="q-sub">The quality standards, safeguards, or commitments that define the team's integrity.</p>
+        <textarea id="strat_nonneg" placeholder="What we never cut corners on, and why..."></textarea>
+      </div>
+    </div>
+
+    <!-- WHY THINGS WORK THE WAY THEY DO -->
+    <div class="card">
+      <div class="section-h">Making the logic of the work visible</div>
+      <p class="card-intro">Many of the processes, norms, and ways of doing things in a team have a history and a reason — but that reason is often only carried in the heads of the people who were there when it was established. When new people arrive, or when teams grow, that context doesn't automatically transfer. What follows are questions designed to surface it.</p>
+
+      <div class="q-block">
+        <label>Which parts of how this team works might not be immediately obvious to someone new — things that have a clear logic but need to be explained?</label>
+        <p class="q-sub">Processes, norms, ways of communicating, sequencing of work — things where the reasoning isn't obvious from the surface.</p>
+        <textarea id="logic_notobvious" placeholder="The things that look strange or arbitrary until you understand why they exist..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Are there things the team does a particular way because of a specific reason — a past experience, a requirement, a relationship, or a decision that was made deliberately?</label>
+        <p class="q-sub">The backstory matters. When people know <em>why</em>, they can make better decisions about <em>when</em> to adapt and when not to.</p>
+        <textarea id="logic_history" placeholder="Inherited decisions, lessons from experience, reasons behind specific practices..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Is there anything the team does that might look like it could be done differently — but actually needs to be done this way for a reason that isn't always communicated?</label>
+        <p class="q-sub">Places where the logic needs to be explicitly shared rather than assumed.</p>
+        <textarea id="logic_defended" placeholder="Processes or norms that need context to be understood and respected..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Are there things the team does because "that's how it's always been done" — that might actually be worth revisiting together?</label>
+        <p class="q-sub">Not everything inherited is worth keeping. This is an invitation to distinguish between the things that exist for good reasons and the things that exist out of habit.</p>
+        <textarea id="logic_revisit" placeholder="Practices or norms that might benefit from a fresh look..."></textarea>
+      </div>
+    </div>
+
+    <!-- ROLES AND WORKFLOW -->
+    <div class="card">
+      <div class="section-h">How the work flows between us</div>
+      <p class="card-intro">With a shared understanding of the strategy and logic of the work, it becomes much easier to have honest conversations about roles and workflow. The question is not just <em>who does what</em> — it is <em>how does the work connect, and where do the connections need to be clearer?</em></p>
+
+      <div class="q-block">
+        <label>What are the main areas of work or responsibility in this team — the distinct zones of what the team does?</label>
+        <p class="q-sub">Not job titles — actual functions, workstreams, or areas of ownership.</p>
+        <textarea id="clarity_zones" placeholder="The different types of work this team does, and roughly who leads each one..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Where in the workflow do things pass from one person to another — and what does a clean handoff look like at each of those points?</label>
+        <p class="q-sub">Handoffs are where most confusion lives. Naming them — and naming what "good" looks like at each one — is one of the most practical things a team can do.</p>
+        <textarea id="clarity_handoffs" placeholder="Key points where work passes between people, and what each party needs..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>Where is there genuine shared ownership — areas where more than one person has a stake and needs to coordinate?</label>
+        <p class="q-sub">Shared ownership isn't a problem — but it needs to be explicit and navigated, not assumed.</p>
+        <textarea id="clarity_shared" placeholder="Where overlap exists, how it currently works, and what would make it work better..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>How are decisions made in this team — and is that clear to everyone?</label>
+        <p class="q-sub">Think about different types of decisions: who decides, who is consulted, who needs to be informed, and where the current process is less clear than it could be.</p>
+        <textarea id="clarity_decisions" placeholder="Decision-making patterns — where they work well and where they are ambiguous..."></textarea>
+      </div>
+    </div>
+
+    <!-- MEMBER MAPPING -->
+    <div class="card">
+      <div class="section-h">Each person's contribution to the whole</div>
+      <p class="q-sub" style="margin-bottom:1rem;">For each team member, reflect on what they own, what connects them to others' work, and where their role may need more clarity or recognition. Use this as a starting point for a team conversation — not a final answer.</p>
+      <div id="member-clarity-list">
+        <p style="color:var(--ink3);font-size:13px;font-style:italic;">Return to Phase 1 to add team members — they will appear here for individual mapping.</p>
+      </div>
+    </div>
+
+    <!-- THREE PRIORITIES -->
+    <div class="card">
+      <div class="section-h">The three conversations most worth having</div>
+      <p class="q-sub" style="margin-bottom:0.85rem;">Rather than trying to resolve everything at once, identify the three things that most need to be worked out together. These become the agenda for your first team working session on clarity.</p>
+      <div class="q-block">
+        <label>Priority conversation #1</label>
+        <textarea class="short" id="agree_1" placeholder="The thing that most needs a shared answer..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Priority conversation #2</label>
+        <textarea class="short" id="agree_2" placeholder="The second most important thing to work through..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>Priority conversation #3</label>
+        <textarea class="short" id="agree_3" placeholder="The third..."></textarea>
+      </div>
+    </div>
+
+    <!-- AI REFLECTION -->
+    <div class="card">
+      <div class="section-h">Get a reflection on how this team works</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Once you've completed the sections above, you can ask for a reflection on the patterns in how this team operates — where the strategy and workflow logic is clear, where there may be gaps, and what might be worth prioritising in your conversations together.</p>
+      <button class="btn btn-clay" id="ai-clarity-btn" onclick="getClarityReflection()">Reflect on how we work ↗</button>
+    </div>
+
+    <div class="ai-panel" id="ai-clarity-panel" style="display:none;">
+      <div class="ai-header"><div class="ai-dot-ring"></div><span>Reflection on how the team works</span></div>
+      <div class="ai-body"><div class="ai-text" id="ai-clarity-text"></div></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-primary" onclick="goTo(4)">Continue →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PHASE 4 — OUR COMMITMENTS
+  ══════════════════════════════════════════ -->
+  <div class="phase-panel" id="phase-4">
+
+    <div class="card">
+      <div class="card-eyebrow eyebrow-moss">Phase 5 — Our commitments</div>
+      <h2>What we are choosing to do differently — and to keep doing</h2>
+      <p class="card-intro">
+        The value of a process like this lies almost entirely in what comes after. Not in the insight — but in the small, consistent choices that translate that insight into a genuinely different experience of working together. Culture is not what a team says it values. It is what it actually does, repeatedly, under pressure.
+      </p>
+      <p class="card-intro">
+        This final phase is about making commitments that are specific enough to keep, visible enough to hold each other to, and grounded enough in what the team has actually learned about itself to mean something.
+      </p>
+      <p class="framework-note">Drawing on Lencioni on accountability as a team norm, Duhigg's work on habits in organisations, and Edmondson on psychological safety as an ongoing practice: commitment to a different way of working is not a single decision — it is renewed constantly, in meetings, in difficult moments, in how the team responds when someone gets something wrong or asks a question they feel they should already know the answer to.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-h">What each person commits to</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Individual commitments, made visible to the team. Being specific is what makes them real. "I'll communicate better" is too vague to keep. "I'll check in before acting in someone else's area" is a commitment you can honour — and be gently held to.</p>
+
+      <div class="q-block">
+        <label>What is one thing you will do more of — something the team needs from you?</label>
+        <textarea class="short" id="commit_more" placeholder="Something specific and within your control to start this week..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>What is one thing you will do less of — or let go of?</label>
+        <textarea class="short" id="commit_less" placeholder="A habit or pattern that is worth setting down..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>What is one thing about how the work is done that you commit to understanding more deeply — including the reasoning behind it?</label>
+        <p class="q-sub">This might be a process, a decision, a relationship, or a part of the workflow whose logic you haven't fully explored.</p>
+        <textarea class="short" id="commit_understand" placeholder="Something whose why you want to understand better..."></textarea>
+      </div>
+      <div class="q-block">
+        <label>What is the one thing you most want the team to hold you to?</label>
+        <p class="q-sub">The invitation to be seen and gently accountable.</p>
+        <textarea class="short" id="commit_hold" placeholder="What you want to be called on if it slips..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">How we will work as a team</div>
+      <p class="q-sub" style="margin-bottom:1rem;">Collective norms — things the team chooses together. Select the ones that feel most needed, and add anything specific to this team below.</p>
+
+      <label class="check-item" id="norm_1"><input type="checkbox" onchange="toggleCheck('norm_1')"> <span>We will ask about the reasoning behind something before we adapt or shortcut it</span></label>
+      <label class="check-item" id="norm_2"><input type="checkbox" onchange="toggleCheck('norm_2')"> <span>We will make the logic behind decisions and processes visible — not assume everyone already knows it</span></label>
+      <label class="check-item" id="norm_3"><input type="checkbox" onchange="toggleCheck('norm_3')"> <span>We will address tension between us directly — not through a third person</span></label>
+      <label class="check-item" id="norm_4"><input type="checkbox" onchange="toggleCheck('norm_4')"> <span>We will check in with each other before acting in shared or unclear territory</span></label>
+      <label class="check-item" id="norm_5"><input type="checkbox" onchange="toggleCheck('norm_5')"> <span>We will say "I got that wrong" when we do — and give each other space to do the same without making it bigger than it needs to be</span></label>
+      <label class="check-item" id="norm_6"><input type="checkbox" onchange="toggleCheck('norm_6')"> <span>We will not interpret silence as agreement — we will make space for dissent and different views</span></label>
+      <label class="check-item" id="norm_7"><input type="checkbox" onchange="toggleCheck('norm_7')"> <span>We will notice and name what the team is doing well — not just manage what isn't working</span></label>
+      <label class="check-item" id="norm_8"><input type="checkbox" onchange="toggleCheck('norm_8')"> <span>We will assume good intent when something is ambiguous — and ask rather than fill in the story</span></label>
+
+      <div class="divider"></div>
+
+      <div class="q-block">
+        <label>Is there a norm specific to this team that isn't on the list — something that belongs here?</label>
+        <textarea class="short" id="norm_custom" placeholder="Something unique to what this team needs..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-h">How we will know things are changing</div>
+      <p class="q-sub" style="margin-bottom:0.85rem;">Good intentions need anchors. Without check-ins, progress quietly fades. Name something concrete.</p>
+
+      <div class="q-block">
+        <label>When will you return to this as a team — to reflect on how things are going?</label>
+        <div class="choice-grid">
+          <button class="choice-btn" onclick="selectChoice(this)">In 2 weeks</button>
+          <button class="choice-btn" onclick="selectChoice(this)">In 1 month</button>
+          <button class="choice-btn" onclick="selectChoice(this)">In 6 weeks</button>
+          <button class="choice-btn" onclick="selectChoice(this)">Each quarter</button>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <label>What would a stronger version of this team look, sound, and feel like in three months' time?</label>
+        <p class="q-sub">Be specific. What would you notice in a meeting, a conversation, a moment of difficulty, a moment of success?</p>
+        <textarea id="commit_vision" placeholder="The concrete texture of a team working at its best..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <label>What is the very first small thing that could shift — this week?</label>
+        <p class="q-sub">Not the biggest change. The first one. Something that can start Monday.</p>
+        <textarea class="short" id="commit_first" placeholder="A small, specific, immediate action..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo(3)">← Back</button>
+      <button class="btn btn-primary" onclick="showSummary()">View team summary →</button>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SUMMARY
+  ══════════════════════════════════════════ -->
+  <div class="phase-panel" id="phase-summary">
+    <div class="card">
+      <div class="card-eyebrow eyebrow-clay">Our record</div>
+      <h2>What this team has worked through</h2>
+      <p class="card-intro">A record of the reflections, insights, and commitments from this process. Save or print this to return to — especially when you come back for your check-in.</p>
+
+      <div class="sum-section">
+        <h3>Our foundations</h3>
+        <div class="sum-entry" id="sum_strengths"></div>
+        <div class="sum-entry" id="sum_navigating"></div>
+        <div class="sum-entry" id="sum_vision_found"></div>
+      </div>
+
+      <div class="sum-section">
+        <h3>How we're wired</h3>
+        <div class="sum-entry" id="sum_wish"></div>
+        <div class="sum-entry" id="sum_brings"></div>
+        <div class="sum-entry" id="sum_pressure"></div>
+      </div>
+
+      <div class="sum-section">
+        <h3>How we connect</h3>
+        <div class="sum-entry" id="sum_generous"></div>
+        <div class="sum-entry" id="sum_safety_need"></div>
+        <div class="sum-entry" id="sum_safety_barrier"></div>
+      </div>
+
+      <div class="sum-section">
+        <h3>Strategy and the logic of our work</h3>
+        <div class="sum-entry" id="sum_purpose"></div>
+        <div class="sum-entry" id="sum_priorities"></div>
+        <div class="sum-entry" id="sum_notobvious"></div>
+        <div class="sum-entry" id="sum_revisit"></div>
+      </div>
+
+      <div class="sum-section">
+        <h3>How the work flows</h3>
+        <div class="sum-entry" id="sum_handoffs"></div>
+        <div class="sum-entry" id="sum_agree1"></div>
+        <div class="sum-entry" id="sum_agree2"></div>
+        <div class="sum-entry" id="sum_agree3"></div>
+      </div>
+
+      <div class="sum-section">
+        <h3>Individual commitments</h3>
+        <div class="sum-entry" id="sum_more"></div>
+        <div class="sum-entry" id="sum_less"></div>
+        <div class="sum-entry" id="sum_understand"></div>
+        <div class="sum-entry" id="sum_hold"></div>
+      </div>
+
+      <div class="sum-section">
+        <h3>Where we're heading</h3>
+        <div class="sum-entry" id="sum_commit_vision"></div>
+        <div class="sum-entry" id="sum_first"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="goTo(4)">← Back to commitments</button>
+      <button class="btn" onclick="goTo(0)">Start again</button>
+    </div>
+  </div>
+
+</div><!-- end main-wrap -->
+
+<script>
+  var memberCount = 0;
+
+  function goTo(n) {
+    document.querySelectorAll('.phase-panel').forEach(function(p){ p.classList.remove('visible'); });
+    var panel = document.getElementById('phase-' + n);
+    if (panel) panel.classList.add('visible');
+    document.querySelectorAll('.phase-tab').forEach(function(t,i){
+      t.classList.remove('active','done');
+      if (i < n) t.classList.add('done');
+      else if (i === n) t.classList.add('active');
+    });
+    document.getElementById('progressBar').style.width = ((n + 1) / 5 * 100) + '%';
+    if (n === 3) buildMemberClarityList();
+    window.scrollTo(0,0);
+  }
+
+  function addMember() {
+    memberCount++;
+    var idx = memberCount;
+    var div = document.createElement('div');
+    div.className = 'member-card';
+    div.id = 'member-' + idx;
+    div.innerHTML =
+      '<button class="remove-btn" onclick="removeMember(' + idx + ')" title="Remove">×</button>' +
+      '<div class="member-card-header">' +
+        '<div class="member-avatar" id="avatar-' + idx + '">' + idx + '</div>' +
+        '<input class="member-name-input" type="text" placeholder="Name or role..." id="member-name-' + idx + '" oninput="updateAvatar(' + idx + ')">' +
+      '</div>' +
+      '<div class="member-fields">' +
+        '<div><div class="field-label">Role / function</div>' +
+        '<input class="text-input" type="text" placeholder="What they do..." id="member-role-' + idx + '"></div>' +
+        '<div><div class="field-label">Time in team</div>' +
+        '<input class="text-input" type="text" placeholder="e.g. 6 months, 3 years..." id="member-time-' + idx + '"></div>' +
+      '</div>';
+    document.getElementById('memberGrid').appendChild(div);
+  }
+
+  function updateAvatar(idx) {
+    var nameEl = document.getElementById('member-name-' + idx);
+    var avatarEl = document.getElementById('avatar-' + idx);
+    if (!nameEl || !avatarEl) return;
+    var name = nameEl.value.trim();
+    avatarEl.textContent = name ? name.charAt(0).toUpperCase() : idx.toString();
+  }
+
+  function removeMember(idx) {
+    var el = document.getElementById('member-' + idx);
+    if (el) el.remove();
+  }
+
+  function getMembers() {
+    var members = [];
+    for (var i = 1; i <= memberCount; i++) {
+      var nameEl = document.getElementById('member-name-' + i);
+      if (nameEl && nameEl.value.trim()) {
+        members.push({
+          name: nameEl.value.trim(),
+          role: (document.getElementById('member-role-' + i)||{}).value || '',
+          time: (document.getElementById('member-time-' + i)||{}).value || ''
+        });
+      }
+    }
+    return members;
+  }
+
+  function buildMemberClarityList() {
+    var members = getMembers();
+    var container = document.getElementById('member-clarity-list');
+    if (!container) return;
+    if (members.length === 0) {
+      container.innerHTML = '<p style="color:var(--ink3);font-size:13px;font-style:italic;">Return to Phase 1 to add team members.</p>';
+      return;
+    }
+    container.innerHTML = '';
+    members.forEach(function(m) {
+      var id = 'mc_' + m.name.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
+      var div = document.createElement('div');
+      div.style.marginBottom = '1.1rem';
+      div.innerHTML =
+        '<div style="font-size:14px;font-weight:500;margin-bottom:6px;color:var(--ink);">' +
+          m.name + (m.role ? ' <span style="font-weight:400;color:var(--ink3);">— ' + m.role + '</span>' : '') +
+          (m.time ? ' <span style="font-weight:400;color:var(--ink3);font-size:12px;">(' + m.time + ')</span>' : '') +
+        '</div>' +
+        '<div class="q-sub" style="margin-bottom:5px;">What is clearly theirs to lead or own?</div>' +
+        '<textarea class="short" id="' + id + '_own" placeholder="Their primary area of responsibility..."></textarea>' +
+        '<div class="q-sub" style="margin-top:8px;margin-bottom:5px;">Where does their work connect most to others — and where might clearer handoffs help?</div>' +
+        '<textarea class="short" id="' + id + '_connect" placeholder="Key connections, dependencies, or points of coordination..."></textarea>' +
+        '<div class="q-sub" style="margin-top:8px;margin-bottom:5px;">Is there anything about the reasoning behind their role or work that might not be obvious to the rest of the team?</div>' +
+        '<textarea class="short" id="' + id + '_logic" placeholder="Context or logic that would help others work with them more effectively..."></textarea>';
+      container.appendChild(div);
+    });
+  }
+
+  function toggleCheck(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (el.querySelector('input').checked) el.classList.add('checked');
+    else el.classList.remove('checked');
+  }
+
+  function selectChoice(btn) {
+    var btns = btn.parentElement.querySelectorAll('.choice-btn');
+    btns.forEach(function(b){ b.classList.remove('selected'); });
+    btn.classList.add('selected');
+  }
+
+  function getVal(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function setLoading(elId) {
+    var el = document.getElementById(elId);
+    if (!el) return;
+    el.innerHTML = '<div class="ai-loading">Thinking<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>';
+  }
+
+  async function callAI(systemPrompt, userPrompt, responseElId, panelId, btnId) {
+    var panel = document.getElementById(panelId);
+    var responseEl = document.getElementById(responseElId);
+    var btn = document.getElementById(btnId);
+    if (panel) panel.style.display = 'block';
+    setLoading(responseElId);
+    if (btn) btn.disabled = true;
+    try {
+      var res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }]
+        })
+      });
+      var data = await res.json();
+      var text = (data.content && data.content[0] && data.content[0].text)
+        ? data.content[0].text
+        : 'No response received. Please try again.';
+      if (responseEl) responseEl.textContent = text;
+    } catch(e) {
+      if (responseEl) responseEl.textContent = 'Unable to connect right now. Please check your connection and try again.';
+    }
+    if (btn) btn.disabled = false;
+  }
+
+  function getStyleReflection() {
+    var sys = 'You are a warm, perceptive team coach. Your role is to help individuals understand how their working style shows up in a team — their natural strengths, where their style might create friction with people wired differently, and what kinds of conditions help them thrive. Be specific, honest, and caring. Do not use corporate language. Write in plain prose, 3–5 paragraphs. No bullet points or headers.';
+    var prompt =
+      'A team member has completed a working style reflection. Here is their profile:\n\n' +
+      'Energy/pace (1=thinks out loud, 10=processes before responding): ' + document.getElementById('dim_energy').value + '\n' +
+      'Task vs relationship (1=task-first, 10=relationship-first): ' + document.getElementById('dim_task').value + '\n' +
+      'Structure vs flexibility (1=needs structure, 10=prefers flexibility): ' + document.getElementById('dim_structure').value + '\n' +
+      'Detail vs big picture (1=detail, 10=big picture): ' + document.getElementById('dim_detail').value + '\n\n' +
+      'What a good day feels like: ' + (getVal('style_goodday') || 'Not completed') + '\n' +
+      'What makes a day harder: ' + (getVal('style_hardday') || 'Not completed') + '\n' +
+      'How they show up under pressure: ' + (getVal('style_pressure') || 'Not completed') + '\n' +
+      'What they wish teammates understood: ' + (getVal('style_wish') || 'Not completed') + '\n' +
+      'What they bring that may not be visible: ' + (getVal('style_brings') || 'Not completed') + '\n\n' +
+      'Please reflect on what this profile suggests about how they naturally show up in a team, what conditions help them do their best work, and where their style might be misread by people wired differently. Also note anything about how their style might interact with team dynamics — both as a strength and as something to be mindful of.';
+    callAI(sys, prompt, 'ai-style-text', 'ai-style-panel', 'ai-style-btn');
+  }
+
+  function getTrustReflection() {
+    var sys = 'You are a warm, thoughtful team coach helping a team strengthen trust and connection. Your role is to offer honest, caring reflection on where a team\'s trust foundations are strong and where they might be deepened — and to offer one or two specific, actionable suggestions. Write in plain prose, 3–5 paragraphs. No bullet points or headers. Frame everything positively and constructively — this is a team that wants to grow, not a team in crisis.';
+    var prompt =
+      'A team member has reflected on trust and psychological safety in their team. Here is what they shared:\n\n' +
+      'Team strengths and growth areas: ' + (getVal('found_grow') || 'Not provided') + '\n\n' +
+      'Trust reflections:\n' +
+      'Boundaries: ' + (getVal('trust_boundaries') || 'Not provided') + '\n' +
+      'Reliability: ' + (getVal('trust_reliability') || 'Not provided') + '\n' +
+      'Accountability: ' + (getVal('trust_account') || 'Not provided') + '\n' +
+      'Non-judgment: ' + (getVal('trust_nonjudge') || 'Not provided') + '\n' +
+      'Generosity: ' + (getVal('trust_generous') || 'Not provided') + '\n\n' +
+      'What makes it easier for them to be honest: ' + (getVal('safety_honest') || 'Not provided') + '\n' +
+      'What makes it harder to contribute at their best: ' + (getVal('safety_barrier') || 'Not provided') + '\n' +
+      'What they\'d value more of from teammates: ' + (getVal('safety_need') || 'Not provided') + '\n\n' +
+      'Please reflect on where the trust foundations look strong, where there is room to deepen them, and what this person — and the team — might focus on first. Be constructive and specific.';
+    callAI(sys, prompt, 'ai-trust-text', 'ai-trust-panel', 'ai-trust-btn');
+  }
+
+  function getClarityReflection() {
+    var sys = 'You are a wise, practical team coach helping a team improve how it works together — particularly around strategy, workflow, and role clarity. Your role is to offer honest, useful reflection on the patterns you notice in how this team is structured and how it operates — especially around assumed understanding, the logic behind processes, and where clarity would make the biggest difference. Write in plain prose, 3–5 paragraphs. No bullet points or headers. Be constructive and specific — this is a growth-oriented conversation, not a diagnostic.';
+    var prompt =
+      'A team has been reflecting on how their work is structured and why things are done the way they are. Here is what they shared:\n\n' +
+      'Team purpose and what success looks like: ' + (getVal('strat_purpose') || 'Not provided') + '\n' +
+      'Who depends on this team and what they need: ' + (getVal('strat_stakeholders') || 'Not provided') + '\n' +
+      'What the team prioritises and why: ' + (getVal('strat_priorities') || 'Not provided') + '\n' +
+      'Non-negotiables: ' + (getVal('strat_nonneg') || 'Not provided') + '\n\n' +
+      'Things not obvious to someone new: ' + (getVal('logic_notobvious') || 'Not provided') + '\n' +
+      'Things done a certain way for a specific historical reason: ' + (getVal('logic_history') || 'Not provided') + '\n' +
+      'Processes that need context to be understood and respected: ' + (getVal('logic_defended') || 'Not provided') + '\n' +
+      'Things that might be worth revisiting: ' + (getVal('logic_revisit') || 'Not provided') + '\n\n' +
+      'Main workflow zones: ' + (getVal('clarity_zones') || 'Not provided') + '\n' +
+      'Key handoffs: ' + (getVal('clarity_handoffs') || 'Not provided') + '\n' +
+      'Shared ownership areas: ' + (getVal('clarity_shared') || 'Not provided') + '\n' +
+      'How decisions are made: ' + (getVal('clarity_decisions') || 'Not provided') + '\n\n' +
+      'Priority conversations identified: ' + [getVal('agree_1'), getVal('agree_2'), getVal('agree_3')].filter(Boolean).join('; ') + '\n\n' +
+      'Please reflect on what you notice about how this team operates — particularly around assumed understanding, the visibility of strategic reasoning, and where role or workflow clarity would make the most difference. What patterns stand out, and what would you suggest the team prioritise in its conversations?';
+    callAI(sys, prompt, 'ai-clarity-text', 'ai-clarity-panel', 'ai-clarity-btn');
+  }
+
+  function showSummary() {
+    function setSum(id, val) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (val) el.textContent = val;
+      else el.innerHTML = '<em>Not completed</em>';
+    }
+    setSum('sum_strengths',    getVal('found_strengths'));
+    setSum('sum_navigating',   getVal('found_navigating'));
+    setSum('sum_vision_found', getVal('found_vision'));
+    setSum('sum_wish',         getVal('style_wish'));
+    setSum('sum_brings',       getVal('style_brings'));
+    setSum('sum_pressure',     getVal('style_pressure'));
+    setSum('sum_generous',     getVal('trust_generous'));
+    setSum('sum_safety_need',  getVal('safety_need'));
+    setSum('sum_safety_barrier', getVal('safety_barrier'));
+    setSum('sum_purpose',      getVal('strat_purpose'));
+    setSum('sum_priorities',   getVal('strat_priorities'));
+    setSum('sum_notobvious',   getVal('logic_notobvious'));
+    setSum('sum_revisit',      getVal('logic_revisit'));
+    setSum('sum_handoffs',     getVal('clarity_handoffs'));
+    setSum('sum_agree1',       getVal('agree_1'));
+    setSum('sum_agree2',       getVal('agree_2'));
+    setSum('sum_agree3',       getVal('agree_3'));
+    setSum('sum_more',         getVal('commit_more'));
+    setSum('sum_less',         getVal('commit_less'));
+    setSum('sum_understand',   getVal('commit_understand'));
+    setSum('sum_hold',         getVal('commit_hold'));
+    setSum('sum_commit_vision',getVal('commit_vision'));
+    setSum('sum_first',        getVal('commit_first'));
+
+    document.querySelectorAll('.phase-panel').forEach(function(p){ p.classList.remove('visible'); });
+    document.getElementById('phase-summary').classList.add('visible');
+    document.querySelectorAll('.phase-tab').forEach(function(t){ t.classList.remove('active'); t.classList.add('done'); });
+    document.getElementById('progressBar').style.width = '100%';
+    window.scrollTo(0,0);
+  }
+
+  // Initialise with two members
+  addMember();
+  addMember();
+</script>
+</body>
+</html>
